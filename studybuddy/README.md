@@ -39,20 +39,42 @@ version.
 npm install
 ```
 
-Set an Anthropic API key before generating study kits:
+Set an Anthropic API key before generating study kits. Copy the example env
+file and drop your key in — Next.js loads `.env.local` automatically:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+cp .env.local.example .env.local
+# then edit .env.local and set ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-(Extraction — file upload, paste, YouTube transcript — works without a key.
-Only the "Generate study kit" step calls Claude.)
+Get a key at [console.anthropic.com](https://console.anthropic.com). Extraction
+(file upload, paste, YouTube transcript) works without a key — only the
+"Generate study kit" step calls Claude.
+
+By default it uses `claude-opus-4-8` (highest quality). To spend less per kit,
+set `STUDYBUDDY_MODEL=claude-sonnet-5` or `claude-haiku-4-5` in `.env.local`.
 
 ```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Deploying (get a real URL)
+
+Any Node host works; the simplest is **Vercel**:
+
+1. Push this branch (already done), then import the repo at
+   [vercel.com/new](https://vercel.com/new).
+2. **Set the project's Root Directory to `studybuddy`** — the Next.js app lives
+   in a subfolder, not the repo root. This is the one easy-to-miss step.
+3. Add an environment variable `ANTHROPIC_API_KEY` (and optionally
+   `STUDYBUDDY_MODEL`) in the project settings.
+4. Deploy. You'll get a public URL that works from any device, including your
+   phone.
+
+The API routes use the Node.js runtime (for PDF/DOCX parsing), which is
+Vercel's default for route handlers — no extra config needed.
 
 ## Project layout
 

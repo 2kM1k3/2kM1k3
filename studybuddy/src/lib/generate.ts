@@ -3,6 +3,11 @@ import type { StudyPack } from "./types";
 
 const client = new Anthropic();
 
+// Which Claude model to use. Override with the STUDYBUDDY_MODEL env var —
+// e.g. "claude-haiku-4-5" for the cheapest/fastest kits, "claude-sonnet-5"
+// for a middle ground, or leave the default for the highest quality.
+const MODEL = process.env.STUDYBUDDY_MODEL || "claude-opus-4-8";
+
 const RESPONSE_SCHEMA = {
   type: "object",
   additionalProperties: false,
@@ -107,7 +112,7 @@ export async function generateStudyPack(params: {
   sourceTitle: string;
 }): Promise<Omit<StudyPack, "subject" | "chapter" | "sourceTitle">> {
   const response = await client.messages.create({
-    model: "claude-opus-4-8",
+    model: MODEL,
     max_tokens: 8000,
     thinking: { type: "adaptive" },
     output_config: {
